@@ -65,46 +65,4 @@ const b=mesh(new THREE.CylinderGeometry(.5,.35,.8,24),0xd62828,0,-.2,0);g.add(b)
 g.add(mesh(new THREE.CylinderGeometry(.51,.36,.2,24),0xffffff,0,-.1,0));
 [[-.25,.4],[0,.5],[.25,.4],[-.1,.7],[.15,.7]].forEach(p=>g.add(mesh(new THREE.SphereGeometry(.22,12,12),0xfff3b0,p[0],p[1],0)))},.2);
 // 4 moda
-add('Moda','Renner, C&A, Riachuelo e Pernambucanas estão entre as lojas de departamento.',g=>{
-g.add(mesh(new THREE.BoxGeometry(.9,1.0,.4),0x7b2cbf,0,-.2,0));
-const h=mesh(new THREE.TorusGeometry(.25,.04,8,24,Math.PI),0xffffff,0,.3,0);g.add(h)},0);
-// 5 casa
-add('Casa','Leroy Merlin e as lojas Interlar (colchões, estofados, móveis) fazem do Novo um destino para decorar a casa.',g=>{
-g.add(mesh(new THREE.BoxGeometry(1,.7,1),0xf4d35e,0,-.35,0));
-const r=mesh(new THREE.ConeGeometry(.85,.6,4),0xc1121f,0,.3,0);r.rotation.y=Math.PI/4;g.add(r)},.3);
-// 6 poupatempo
-add('Serviços','O Poupatempo funciona no mesmo complexo, e há também lotérica e Sicredi. Por isso o shopping é chamado de “faz-tudo”.',g=>{
-g.add(mesh(new THREE.BoxGeometry(1.2,.8,.2),0x2a9d8f,0,-.2,0));
-for(let i=0;i<3;i++)g.add(mesh(new THREE.BoxGeometry(.8,.06,.05),0xffffff,0,-.05-i*.2,.13))},.1);
-// 7 pin
-add('Onde fica','Av. Presidente Kennedy, 1500, Ribeirânia, na entrada da cidade pela Via Anhanguera. Horário comum de shoppings: seg a sáb, 10h às 22h; dom e feriados, 14h às 20h (confirme antes de ir).',g=>{
-const c=mesh(new THREE.ConeGeometry(.4,1,24),0xe63946,0,-.2,0);c.rotation.x=Math.PI;g.add(c);
-g.add(mesh(new THREE.SphereGeometry(.4,24,24),0xe63946,0,.5,0));g.add(mesh(new THREE.SphereGeometry(.15,12,12),0xffffff,0,.5,.3))},.4);
-// controles
-let yaw=0,pitch=0,gyro=null,scr=0;
-addEventListener('deviceorientation',e=>{if(e.alpha!==null)gyro=e});
-addEventListener('orientationchange',()=>scr=(screen.orientation?screen.orientation.angle:0)*Math.PI/180);
-const zee=new THREE.Vector3(0,0,1),q1=new THREE.Quaternion(-Math.sqrt(.5),0,0,Math.sqrt(.5)),q0=new THREE.Quaternion(),eu=new THREE.Euler();
-let drag=null,moved=0;
-const cv=$('c');
-cv.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};moved=0});
-cv.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved+=Math.abs(dx)+Math.abs(dy);
-if(!gyro){yaw+=dx*.005;pitch=Math.max(-1.2,Math.min(1.2,pitch+dy*.005))}drag={x:e.clientX,y:e.clientY}});
-cv.addEventListener('pointerup',e=>{drag=null;if(moved>8)return;
-const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1),cam);
-const hit=ray.intersectObjects(items,true)[0];if(!hit)return;let o=hit.object;while(!o.userData.name)o=o.parent;
-const c=$('card');c.innerHTML='<b></b><span></span>';c.firstChild.textContent=o.userData.name;c.lastChild.textContent=o.userData.text;c.style.display='block'});
-function frame(t){requestAnimationFrame(frame);
-if(gyro){const D=Math.PI/180;eu.set(gyro.beta*D,gyro.alpha*D,-gyro.gamma*D,'YXZ');cam.quaternion.setFromEuler(eu);cam.quaternion.multiply(q1);cam.quaternion.multiply(q0.setFromAxisAngle(zee,-scr))}
-else{eu.set(-pitch,-yaw,0,'YXZ');cam.quaternion.setFromEuler(eu)}
-items.forEach((g,i)=>{g.rotation.y=t*.0003+i});
-rend.render(scene,cam)}
-addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rend.setSize(innerWidth,innerHeight)});
-$('go').onclick=async()=>{
-try{if(typeof DeviceOrientationEvent!=='undefined'&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
-try{const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});$('v').srcObject=s;try{await $('v').play()}catch(_){}}catch(e){$('msg').textContent='Precisamos da câmera para a RA. Permita o acesso no Safari (botão aA, depois Ajustes do site, depois Câmera) e toque de novo.';$('go').textContent='Tentar de novo';return}
-$('start').style.display='none';$('hint').style.display='block';setTimeout(()=>$('hint').style.display='none',6000);
-frame(0)};
-</script>
-</body>
-</html>
+add('Moda','Renner, C&A, Riachuelo e
